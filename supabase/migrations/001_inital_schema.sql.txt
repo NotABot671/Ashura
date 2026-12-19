@@ -1,0 +1,129 @@
+-- Enable UUID generation
+create extension if not exists "pgcrypto";
+
+-- Reusable updated_at trigger function
+create or replace function public.set_updated_at()
+returns trigger
+language plpgsql
+as $$
+begin
+  new.updated_at = timezone('utc', now());
+  return new;
+end;
+$$;
+
+-- 1. Categories
+create table if not exists public.categories (
+  id uuid primary key default gen_random_uuid(),
+  name text not null unique,
+  slug text not null unique,
+  description text,
+  created_at timestamptz not null default timezone('utc', now()),
+  updated_at timestamptz not null default timezone('utc', now())
+);
+
+create trigger categories_set_updated_at
+before update on public.categories
+for each row execute function public.set_updated_at();
+
+-- 2. Duas
+create table if not exists public.duas (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  slug text not null unique,
+  arabic_text text not null,
+  transliteration text,
+  translation_en text not null,
+  benefits_or_context text,
+  learning_priority smallint not null default 2 check (learning_priority in (1, 2, 3)),
+  memorisation_level text not null default 'beginner'
+    check (memorisation_level in ('beginner', 'intermediate', 'advanced')),
+  is_published boolean not null default false,
+  created_at timestamptz not null default timezone('utc', now()),
+  updated_at timestamptz not null default timezone('utc', now())
+);
+
+create trigger duas_set_updated_at
+before update on public.duas
+for each row execute function public.set_updated_at();
+
+create index if not exists idx_duas_published_priority
+  on public.duas (is_published, learning_priority, created_at desc);
+
+-- 3. Many-to-many junction table: Duas <-> Categories
+create table if not exists public.dua_categories (
+  dua_id uuid not null references public.duas(id) on delete cascade,
+  category_id uuid not null references public.categories(id) on delete cascade,
+  created_at timestamptz not null default timezone('utc', now()),
+  primary key (dua_id, category_id)
+);
+
+create index if not exists idx_dua_categories_category_id
+  on public.dua_categories (category_id);
+
+-- 4. Scholarly source & authenticity records (strictly separate from feedback)
+create table if not exists public.dua_sources (
+  id uuid primary key default gen_random_uuid(),
+  dua_id uuid not null references public.duas(id) on delete cascade,
+  source_name text not null,
+  reference_code text,
+  authenticity_grade text not null,
+  source_url text,
+  created_at timestamptz not null default timezone('utc', now())
+);
+
+create index if not exists idx_dua_sources_dua_id
+  on public.dua_sources (dua_id);
+
+-- 5. User study/clarity feedback (never spiritual acceptance or efficacy)
+create table if not exists public.dua_feedback (
+  id uuid primary key default gen_random_uuid(),
+  dua_id uuid not null references public.duas(id) on delete cascade,
+  clarity_rating smallint not null check (clarity_rating between 1 and 5),
+  feedback_type text not null
+    check (feedback_type in ('clarity', 'typo', 'translation_note', 'memorisation_tip')),
+  comment text,
+  created_at timestamptz not null default timezone('utc', now())
+);
+
+create index if not exists idx_dua_feedback_dua_id
+  on public.dua_feedback (dua_id, created_at desc);
+
+-- Enable Row Level Security across all tables
+alter table public.categories enable row level security;
+alter table public.duas enable row level security;
+alter table public.dua_categories enable row level security;
+alter table public.dua_sources enable row level security;
+alter table public.dua_feedback enable row level security;
+
+-- Public read policies for MVP catalog browsing
+create policy "Public can read categories"
+  on public.categories for select
+  using (true);
+
+create policy "Public can read published duas"
+  on public.duas for select
+  using (is_published = true);
+
+create policy "Public can read links for published duas"
+  on public.dua_categories for select
+  using (
+    exists (
+      select 1 from public.duas d
+      where d.id = dua_categories.dua_id
+        and d.is_published = true
+    )
+  );
+
+create policy "Public can read sources for published duas"
+  on public.dua_sources for select
+  using (
+    exists (
+      select 1 from public.duas d
+      where d.id = dua_sources.dua_id
+        and d.is_published = true
+    )
+  );
+
+-- No direct anonymous insert policy on dua_feedback yet;
+-- route submissions through a validated Next.js API route using server-side checks.
