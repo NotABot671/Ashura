@@ -3,8 +3,6 @@ import { cookies } from "next/headers";
 import { createClient } from "@/utils/supabase/server";
 import { Navbar } from "@/components/Navbar";
 
-export const dynamic = "force-dynamic";
-
 type Category = {
   id: string;
   name: string;
