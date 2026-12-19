@@ -49,9 +49,11 @@ const PRIORITY_LABELS: Record<number, { label: string; style: string }> = {
 export default async function DuasPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string }>;
+  searchParams: Promise<{ category?: string; q?: string }>;
 }) {
-  const { category } = await searchParams;
+  const { category, q } = await searchParams;
+  const query = q?.trim().toLowerCase() ?? "";
+
   const cookieStore = await cookies();
   const supabase = createClient(cookieStore);
 
@@ -87,11 +89,33 @@ export default async function DuasPage({
   const categories = (categoriesData ?? []) as { name: string; slug: string }[];
   const allDuas = (duasData ?? []) as unknown as Dua[];
 
-  const duas = category
-    ? allDuas.filter((dua) =>
-        dua.dua_categories.some((link) => link.categories?.slug === category)
-      )
-    : allDuas;
+  const duas = allDuas.filter((dua) => {
+    const matchesCategory = category
+      ? dua.dua_categories.some((link) => link.categories?.slug === category)
+      : true;
+
+    const matchesQuery = query
+      ? [
+          dua.title,
+          dua.arabic_text,
+          dua.transliteration ?? "",
+          dua.translation_en,
+        ]
+          .join(" ")
+          .toLowerCase()
+          .includes(query)
+      : true;
+
+    return matchesCategory && matchesQuery;
+  });
+
+  const buildHref = (nextCategory?: string) => {
+    const params = new URLSearchParams();
+    if (nextCategory) params.set("category", nextCategory);
+    if (query) params.set("q", q!.trim());
+    const qs = params.toString();
+    return qs ? `/duas?${qs}` : "/duas";
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-parchment text-ink transition-colors">
@@ -103,13 +127,15 @@ export default async function DuasPage({
             Dua Library
           </h1>
           <p className="text-muted text-sm sm:text-base">
-            Filter by category to focus on a specific routine.
+            {query
+              ? `Showing results for "${q?.trim()}"`
+              : "Filter by category to focus on a specific routine."}
           </p>
         </div>
 
         <div className="flex flex-wrap gap-2 mb-8">
           <Link
-            href="/duas"
+            href={buildHref()}
             className={`text-xs font-semibold px-3.5 py-1.5 rounded-full border transition-colors ${
               !category
                 ? "bg-emerald-900 dark:bg-emerald-300 text-white dark:text-[#0b1411] border-transparent"
@@ -123,7 +149,7 @@ export default async function DuasPage({
             return (
               <Link
                 key={cat.slug}
-                href={`/duas?category=${encodeURIComponent(cat.slug)}`}
+                href={buildHref(cat.slug)}
                 className={`text-xs font-semibold px-3.5 py-1.5 rounded-full border transition-colors ${
                   active
                     ? "bg-emerald-900 dark:bg-emerald-300 text-white dark:text-[#0b1411] border-transparent"
@@ -144,7 +170,7 @@ export default async function DuasPage({
 
         {!error && duas.length === 0 && (
           <div className="rounded-2xl border border-line bg-surface p-10 text-center text-muted">
-            No published duas in this category yet.
+            No matching published duas found.
           </div>
         )}
 
