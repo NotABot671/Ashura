@@ -18,6 +18,9 @@ export const metadata: Metadata = {
   title: "Ashura — Discover, Learn & Memorise Duas",
   description:
     "A curated Islamic dua learning platform with verified sources, transliteration, translation, and memorisation levels.",
+  icons: {
+    icon: "/icon.png",
+  },
 };
 
 const themeScript = `

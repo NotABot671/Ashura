@@ -61,7 +61,7 @@ export function SearchToggle() {
         }}
         className={`flex items-center overflow-hidden rounded-full border border-line bg-surface/80 backdrop-blur-md h-9 transition-all duration-500 ease-out shadow-sm ${
           open
-            ? "w-48 sm:w-64 shadow-md border-emerald-800/30 dark:border-emerald-400/30"
+            ? "w-48 sm:w-64 shadow-md border-accent/40"
             : "w-9 hover:bg-surface-muted"
         }`}
       >

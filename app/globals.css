@@ -3,36 +3,131 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg-parchment: #faf8f5;
-  --bg-surface: #ffffff;
-  --bg-surface-muted: #f4f1ec;
-  --text-ink: #1c1917;
-  --text-muted: #57534e;
-  --border-line: #e7e5e4;
-  --accent: #065f46;
-  --accent-hover: #064e3b;
+  --parchment: #F6F5F0;
+  --surface: #FFFFFF;
+  --surface-muted: #ECEAE3;
+  --ink: #1C1E1B;
+  --muted: #6B6860;
+  --line: #E0DDD5;
+  --accent: #8C3B62;
+  --accent-hover: #773052;
+  --accent-ink: #FFFFFF;
+  --moth-olive: #687843;
+  --moth-sage: #9AB06E;
+  --moth-magenta: #8C3B62;
+  --moth-rose: #C97A9E;
 }
 
 .dark {
-  --bg-parchment: #0b1411;
-  --bg-surface: #121f1a;
-  --bg-surface-muted: #182922;
-  --text-ink: #f2f5f3;
-  --text-muted: #a7b6af;
-  --border-line: #21352d;
-  --accent: #34d399;
-  --accent-hover: #6ee7b7;
+  --parchment: #0B0D0C;
+  --surface: #141715;
+  --surface-muted: #1B1F1C;
+  --ink: #F2ECE1;
+  --muted: #9E978B;
+  --line: #272B28;
+  --accent: #C97A9E;
+  --accent-hover: #D48CAD;
+  --accent-ink: #0B0D0C;
+  --moth-olive: #7B8C52;
+  --moth-sage: #B5C48A;
+  --moth-magenta: #8C3B62;
+  --moth-rose: #C97A9E;
 }
 
 @theme inline {
-  --color-parchment: var(--bg-parchment);
-  --color-surface: var(--bg-surface);
-  --color-surface-muted: var(--bg-surface-muted);
-  --color-ink: var(--text-ink);
-  --color-muted: var(--text-muted);
-  --color-line: var(--border-line);
+  --color-parchment: var(--parchment);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-moth-olive: var(--moth-olive);
+  --color-moth-sage: var(--moth-sage);
+  --color-moth-magenta: var(--moth-magenta);
+  --color-moth-rose: var(--moth-rose);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-arabic: var(--font-amiri), serif;
+}
+
+/* Translucent Elephant Hawk-Moth "wing aura" surfaces */
+.moth-aura-card {
+  background-color: color-mix(in srgb, var(--surface) 86%, transparent);
+  background-image:
+    radial-gradient(
+      95% 85% at 6% 10%,
+      color-mix(in srgb, var(--moth-olive) 18%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      90% 80% at 94% 90%,
+      color-mix(in srgb, var(--moth-magenta) 18%, transparent),
+      transparent 62%
+    );
+  backdrop-filter: blur(12px);
+}
+
+.dark .moth-aura-card {
+  background-color: color-mix(in srgb, var(--surface) 80%, transparent);
+  background-image:
+    radial-gradient(
+      100% 90% at 5% 10%,
+      color-mix(in srgb, var(--moth-olive) 24%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      95% 85% at 95% 90%,
+      color-mix(in srgb, var(--moth-magenta) 26%, transparent),
+      transparent 60%
+    );
+}
+
+.moth-aura-olive {
+  background-color: color-mix(in srgb, var(--surface) 88%, transparent);
+  background-image:
+    radial-gradient(
+      95% 85% at 15% 18%,
+      color-mix(in srgb, var(--moth-sage) 22%, transparent),
+      transparent 65%
+    ),
+    radial-gradient(
+      80% 70% at 85% 90%,
+      color-mix(in srgb, var(--moth-olive) 18%, transparent),
+      transparent 65%
+    );
+  backdrop-filter: blur(12px);
+}
+
+.moth-aura-blend {
+  background-color: color-mix(in srgb, var(--surface) 88%, transparent);
+  background-image:
+    radial-gradient(
+      90% 85% at 10% 15%,
+      color-mix(in srgb, var(--moth-olive) 20%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      90% 85% at 90% 85%,
+      color-mix(in srgb, var(--moth-magenta) 24%, transparent),
+      transparent 62%
+    );
+  backdrop-filter: blur(12px);
+}
+
+.moth-aura-orchid {
+  background-color: color-mix(in srgb, var(--surface) 88%, transparent);
+  background-image:
+    radial-gradient(
+      90% 80% at 82% 20%,
+      color-mix(in srgb, var(--moth-magenta) 22%, transparent),
+      transparent 65%
+    ),
+    radial-gradient(
+      85% 75% at 18% 85%,
+      color-mix(in srgb, var(--moth-rose) 18%, transparent),
+      transparent 65%
+    );
+  backdrop-filter: blur(12px);
 }

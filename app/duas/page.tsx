@@ -2,6 +2,7 @@ import Link from "next/link";
 import { cookies } from "next/headers";
 import { createClient } from "@/utils/supabase/server";
 import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
 
 type DuaSource = {
   source_name: string;
@@ -32,8 +33,7 @@ type Dua = {
 const PRIORITY_LABELS: Record<number, { label: string; style: string }> = {
   1: {
     label: "Essential Daily",
-    style:
-      "bg-emerald-50 text-emerald-900 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-800/70",
+    style: "bg-accent/20 text-ink border-accent/40",
   },
   2: {
     label: "Recommended",
@@ -58,7 +58,10 @@ export default async function DuasPage({
   const supabase = createClient(cookieStore);
 
   const [{ data: categoriesData }, { data: duasData, error }] = await Promise.all([
-    supabase.from("categories").select("name, slug").order("name", { ascending: true }),
+    supabase
+      .from("categories")
+      .select("name, slug")
+      .order("name", { ascending: true }),
     supabase
       .from("duas")
       .select(`
@@ -138,7 +141,7 @@ export default async function DuasPage({
             href={buildHref()}
             className={`text-xs font-semibold px-3.5 py-1.5 rounded-full border transition-colors ${
               !category
-                ? "bg-emerald-900 dark:bg-emerald-300 text-white dark:text-[#0b1411] border-transparent"
+                ? "border-[var(--moth-sage)] bg-[var(--moth-olive)]/20 text-[var(--ink)]"
                 : "bg-surface text-muted border-line hover:text-ink"
             }`}
           >
@@ -152,7 +155,7 @@ export default async function DuasPage({
                 href={buildHref(cat.slug)}
                 className={`text-xs font-semibold px-3.5 py-1.5 rounded-full border transition-colors ${
                   active
-                    ? "bg-emerald-900 dark:bg-emerald-300 text-white dark:text-[#0b1411] border-transparent"
+                    ? "border-[var(--moth-sage)] bg-[var(--moth-olive)]/20 text-[var(--ink)]"
                     : "bg-surface text-muted border-line hover:text-ink"
                 }`}
               >
@@ -185,7 +188,7 @@ export default async function DuasPage({
             return (
               <article
                 key={dua.id}
-                className="rounded-2xl bg-surface border border-line shadow-sm p-6 sm:p-8 transition-colors"
+                className="moth-aura-card rounded-2xl border border-line backdrop-blur-md shadow-sm p-6 sm:p-8 transition-colors"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
                   <div className="flex flex-wrap items-center gap-2">
@@ -255,6 +258,8 @@ export default async function DuasPage({
           })}
         </section>
       </main>
+
+      <Footer maxWidth="max-w-4xl" />
     </div>
   );
 }
