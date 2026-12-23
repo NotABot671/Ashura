@@ -14,7 +14,11 @@ const INFO_LINKS = [
 
 export function Footer({ maxWidth = "max-w-6xl" }: { maxWidth?: string }) {
   return (
-    <footer className="border-t border-line bg-parchment transition-colors">
+    <footer className="relative bg-gradient-to-r from-[#F39AC7]/30 via-[#F6F5F0]/80 to-[#D9E7C3]/45 dark:bg-gradient-to-r dark:from-[var(--moth-magenta)]/18 dark:via-[#0B0D0C]/80 dark:to-[var(--moth-olive)]/18 backdrop-blur-xl transition-colors">
+      <div
+        aria-hidden="true"
+        className="h-px w-full bg-gradient-to-r from-[var(--moth-rose)]/40 via-transparent to-[var(--moth-sage)]/40"
+      />
       <div className={`${maxWidth} mx-auto px-6 py-8 sm:py-10`}>
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-8">
           {/* Brand column */}
@@ -87,7 +91,11 @@ export function Footer({ maxWidth = "max-w-6xl" }: { maxWidth?: string }) {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-8 pt-5 border-t border-line flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 text-xs text-muted">
+        <div
+          aria-hidden="true"
+          className="mt-8 h-px w-full bg-gradient-to-r from-transparent via-[var(--line)] to-transparent"
+        />
+        <div className="pt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 text-xs text-muted">
           <span>
             All duas are sourced from verified Quran and Hadith collections.
           </span>

@@ -66,7 +66,7 @@ export function SettingsMenu() {
         role="dialog"
         aria-label="Settings"
         aria-hidden={!isSettingsOpen}
-        className={`absolute right-0 top-full mt-2.5 z-30 w-56 origin-top-right rounded-2xl border border-line bg-[var(--surface)]/95 p-4 shadow-2xl backdrop-blur-xl transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
+        className={`absolute right-0 top-full mt-2.5 z-30 w-56 origin-top-right rounded-2xl border border-line/70 bg-gradient-to-br from-[#D9E7C3]/45 via-[#FFFFFF]/92 to-[#F39AC7]/35 dark:from-[var(--moth-olive)]/20 dark:via-[#141715]/95 dark:to-[var(--moth-magenta)]/20 p-4 shadow-2xl backdrop-blur-xl transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
           isSettingsOpen
             ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
             : "opacity-0 scale-90 -translate-y-1 pointer-events-none"

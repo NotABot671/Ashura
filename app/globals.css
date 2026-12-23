@@ -54,18 +54,13 @@
 
 /* Translucent Elephant Hawk-Moth "wing aura" surfaces */
 .moth-aura-card {
-  background-color: color-mix(in srgb, var(--surface) 86%, transparent);
-  background-image:
-    radial-gradient(
-      95% 85% at 6% 10%,
-      color-mix(in srgb, var(--moth-olive) 18%, transparent),
-      transparent 62%
-    ),
-    radial-gradient(
-      90% 80% at 94% 90%,
-      color-mix(in srgb, var(--moth-magenta) 18%, transparent),
-      transparent 62%
-    );
+  background-color: rgba(255, 255, 255, 0.86);
+  background-image: linear-gradient(
+    135deg,
+    rgba(217, 231, 195, 0.45) 0%,
+    rgba(255, 255, 255, 0.88) 48%,
+    rgba(243, 154, 199, 0.3) 100%
+  );
   backdrop-filter: blur(12px);
 }
 

@@ -121,7 +121,16 @@ export default async function DuasPage({
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-parchment text-ink transition-colors">
+    <div className="relative isolate min-h-screen flex flex-col text-ink transition-colors">
+      {/* Ambient Elephant Hawk-Moth glow orbs */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 overflow-hidden -z-10"
+      >
+        <div className="absolute -top-32 -left-24 h-[28rem] w-[28rem] rounded-full bg-[#A8D98A]/35 blur-[110px] dark:bg-[var(--moth-olive)]/20 dark:blur-[120px]" />
+        <div className="absolute -bottom-32 -right-24 h-[30rem] w-[30rem] rounded-full bg-[#F39AC7]/35 blur-[120px] dark:bg-[var(--moth-magenta)]/20 dark:blur-[130px]" />
+      </div>
+
       <Navbar maxWidth="max-w-4xl" />
 
       <main className="flex-1 max-w-4xl w-full mx-auto px-6 py-12">
@@ -141,8 +150,8 @@ export default async function DuasPage({
             href={buildHref()}
             className={`text-xs font-semibold px-3.5 py-1.5 rounded-full border transition-colors ${
               !category
-                ? "border-[var(--moth-sage)] bg-[var(--moth-olive)]/20 text-[var(--ink)]"
-                : "bg-surface text-muted border-line hover:text-ink"
+                ? "bg-gradient-to-r from-[#A8D98A]/80 to-[#D9E7C3] border-[#7B8C52]/40 text-[#1C1E1B] shadow-sm dark:bg-none dark:border-[var(--moth-sage)] dark:bg-[var(--moth-olive)]/20 dark:text-[var(--ink)] dark:shadow-none"
+                : "bg-surface text-muted border-line hover:text-ink hover:border-[#C97A9E]/50 hover:bg-[#F39AC7]/15 dark:hover:border-line dark:hover:bg-surface-muted"
             }`}
           >
             All
@@ -155,8 +164,8 @@ export default async function DuasPage({
                 href={buildHref(cat.slug)}
                 className={`text-xs font-semibold px-3.5 py-1.5 rounded-full border transition-colors ${
                   active
-                    ? "border-[var(--moth-sage)] bg-[var(--moth-olive)]/20 text-[var(--ink)]"
-                    : "bg-surface text-muted border-line hover:text-ink"
+                    ? "bg-gradient-to-r from-[#A8D98A]/80 to-[#D9E7C3] border-[#7B8C52]/40 text-[#1C1E1B] shadow-sm dark:bg-none dark:border-[var(--moth-sage)] dark:bg-[var(--moth-olive)]/20 dark:text-[var(--ink)] dark:shadow-none"
+                    : "bg-surface text-muted border-line hover:text-ink hover:border-[#C97A9E]/50 hover:bg-[#F39AC7]/15 dark:hover:border-line dark:hover:bg-surface-muted"
                 }`}
               >
                 {cat.name}

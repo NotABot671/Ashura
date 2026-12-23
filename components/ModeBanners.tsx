@@ -45,36 +45,38 @@ const BANNERS: BannerItem[] = [
 const AURA_STYLES = {
   olive: {
     baseSurface:
-      "bg-gradient-to-br from-[var(--moth-olive)]/25 via-[var(--surface)] to-[var(--moth-sage)]/10 border-[var(--moth-sage)]/30 hover:border-[var(--moth-sage)]/60 hover:shadow-2xl",
+      "bg-gradient-to-br from-[#D9E7C3] via-[#F2F6EC] to-[#A8D98A]/55 border-[#7B8C52]/35 hover:shadow-[0_18px_45px_-12px_rgba(123,140,82,0.3)] dark:from-[var(--moth-olive)]/25 dark:via-[var(--surface)] dark:to-[var(--moth-sage)]/10 dark:border-[var(--moth-sage)]/30 dark:hover:border-[var(--moth-sage)]/60 dark:hover:shadow-2xl",
     activeSurface:
-      "bg-gradient-to-br from-[var(--moth-olive)]/35 via-[var(--surface)] to-[var(--moth-sage)]/20 border-[var(--moth-sage)]/60 shadow-2xl shadow-[var(--moth-olive)]/15",
-    indexColor: "text-[var(--moth-sage)]",
-    lineBase: "w-8 bg-[var(--moth-sage)]/60",
-    lineActive: "w-14 bg-[var(--moth-sage)]",
+      "bg-gradient-to-br from-[#D9E7C3] via-[#F2F6EC] to-[#A8D98A]/70 border-[#7B8C52]/55 shadow-[0_18px_45px_-12px_rgba(123,140,82,0.32)] dark:from-[var(--moth-olive)]/35 dark:via-[var(--surface)] dark:to-[var(--moth-sage)]/20 dark:border-[var(--moth-sage)]/60 dark:shadow-2xl dark:shadow-[var(--moth-olive)]/15",
+    indexColor: "text-[#5D7038] dark:text-[var(--moth-sage)]",
+    lineBase: "w-8 bg-[#5D7038]/65 dark:bg-[var(--moth-sage)]/60",
+    lineActive: "w-14 bg-[#5D7038] dark:bg-[var(--moth-sage)]",
     activeCue:
-      "border border-[var(--moth-sage)]/60 bg-[var(--moth-olive)]/25 text-[var(--ink)] px-3.5 py-1 rounded-full",
+      "border border-[#7B8C52]/50 bg-[#A8D98A]/45 text-[#1C1E1B] px-3.5 py-1 rounded-full dark:border-[var(--moth-sage)]/60 dark:bg-[var(--moth-olive)]/25 dark:text-[var(--ink)]",
   },
   blend: {
     baseSurface:
-      "bg-gradient-to-br from-[var(--moth-olive)]/20 via-[var(--surface)] to-[var(--moth-magenta)]/25 border-[var(--moth-rose)]/30 hover:border-[var(--moth-rose)]/60 hover:shadow-2xl",
+      "bg-gradient-to-br from-[#D9E7C3]/90 via-[#FAF5F7] to-[#F39AC7]/60 border-[#C97A9E]/40 hover:shadow-[0_18px_45px_-12px_rgba(163,59,98,0.25)] dark:from-[var(--moth-olive)]/20 dark:via-[var(--surface)] dark:to-[var(--moth-magenta)]/25 dark:border-[var(--moth-rose)]/30 dark:hover:border-[var(--moth-rose)]/60 dark:hover:shadow-2xl",
     activeSurface:
-      "bg-gradient-to-br from-[var(--moth-olive)]/30 via-[var(--surface)] to-[var(--moth-magenta)]/35 border-[var(--moth-rose)]/60 shadow-2xl shadow-[var(--moth-magenta)]/15",
-    indexColor: "text-[var(--ink)]",
-    lineBase: "w-8 bg-gradient-to-r from-[var(--moth-rose)] to-[var(--moth-sage)]",
-    lineActive: "w-14 bg-gradient-to-r from-[var(--moth-rose)] to-[var(--moth-sage)]",
+      "bg-gradient-to-br from-[#D9E7C3] via-[#FAF5F7] to-[#F39AC7]/75 border-[#C97A9E]/60 shadow-[0_18px_45px_-12px_rgba(163,59,98,0.28)] dark:from-[var(--moth-olive)]/30 dark:via-[var(--surface)] dark:to-[var(--moth-magenta)]/35 dark:border-[var(--moth-rose)]/60 dark:shadow-2xl dark:shadow-[var(--moth-magenta)]/15",
+    indexColor: "text-[#8C3B62] dark:text-[var(--ink)]",
+    lineBase:
+      "w-8 bg-gradient-to-r from-[#8C3B62] to-[#5D7038] dark:from-[var(--moth-rose)] dark:to-[var(--moth-sage)]",
+    lineActive:
+      "w-14 bg-gradient-to-r from-[#8C3B62] to-[#5D7038] dark:from-[var(--moth-rose)] dark:to-[var(--moth-sage)]",
     activeCue:
-      "border border-[var(--moth-rose)]/55 bg-[var(--moth-magenta)]/25 text-[var(--ink)] px-3.5 py-1 rounded-full",
+      "border border-[#8C3B62]/40 bg-[#F39AC7]/35 text-[#1C1E1B] px-3.5 py-1 rounded-full dark:border-[var(--moth-rose)]/55 dark:bg-[var(--moth-magenta)]/25 dark:text-[var(--ink)]",
   },
   orchid: {
     baseSurface:
-      "bg-gradient-to-br from-[var(--moth-magenta)]/25 via-[var(--surface)] to-[var(--moth-rose)]/15 border-[var(--moth-rose)]/30 hover:border-[var(--moth-rose)]/60 hover:shadow-2xl",
+      "bg-gradient-to-br from-[#F39AC7]/55 via-[#FCF4F8] to-[#E96AAE]/35 border-[#8C3B62]/30 hover:shadow-[0_18px_45px_-12px_rgba(140,59,98,0.3)] dark:from-[var(--moth-magenta)]/25 dark:via-[var(--surface)] dark:to-[var(--moth-rose)]/15 dark:border-[var(--moth-rose)]/30 dark:hover:border-[var(--moth-rose)]/60 dark:hover:shadow-2xl",
     activeSurface:
-      "bg-gradient-to-br from-[var(--moth-magenta)]/35 via-[var(--surface)] to-[var(--moth-rose)]/25 border-[var(--moth-rose)]/60 shadow-2xl shadow-[var(--moth-magenta)]/20",
-    indexColor: "text-[var(--moth-rose)]",
-    lineBase: "w-8 bg-[var(--moth-rose)]/60",
-    lineActive: "w-14 bg-[var(--moth-rose)]",
+      "bg-gradient-to-br from-[#F39AC7]/70 via-[#FCF4F8] to-[#E96AAE]/45 border-[#8C3B62]/50 shadow-[0_18px_45px_-12px_rgba(140,59,98,0.32)] dark:from-[var(--moth-magenta)]/35 dark:via-[var(--surface)] dark:to-[var(--moth-rose)]/25 dark:border-[var(--moth-rose)]/60 dark:shadow-2xl dark:shadow-[var(--moth-magenta)]/20",
+    indexColor: "text-[#8C3B62] dark:text-[var(--moth-rose)]",
+    lineBase: "w-8 bg-[#8C3B62]/65 dark:bg-[var(--moth-rose)]/60",
+    lineActive: "w-14 bg-[#8C3B62] dark:bg-[var(--moth-rose)]",
     activeCue:
-      "border border-[var(--moth-rose)]/60 bg-[var(--moth-magenta)]/25 text-[var(--ink)] px-3.5 py-1 rounded-full",
+      "border border-[#8C3B62]/45 bg-[#F39AC7]/40 text-[#1C1E1B] px-3.5 py-1 rounded-full dark:border-[var(--moth-rose)]/60 dark:bg-[var(--moth-magenta)]/25 dark:text-[var(--ink)]",
   },
 } as const;
 
