@@ -1,8 +1,42 @@
 import Link from "next/link";
+import { cookies } from "next/headers";
+import { createClient } from "@/utils/supabase/server";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { CampaignMap, type CampaignDua } from "@/components/CampaignMap";
 
-export default function LearnPage() {
+export default async function LearnPage() {
+  const cookieStore = await cookies();
+  const supabase = createClient(cookieStore);
+
+  const { data: duasData } = await supabase
+    .from("duas")
+    .select(`
+      id,
+      title,
+      slug,
+      arabic_text,
+      transliteration,
+      translation_en,
+      learning_priority,
+      memorisation_level,
+      dua_sources (
+        source_name,
+        reference_code,
+        authenticity_grade
+      ),
+      dua_categories (
+        categories (
+          name,
+          slug
+        )
+      )
+    `)
+    .eq("is_published", true)
+    .order("learning_priority", { ascending: true });
+
+  const duas = (duasData ?? []) as unknown as CampaignDua[];
+
   return (
     <div className="relative isolate min-h-screen flex flex-col text-ink transition-colors">
       {/* Ambient Elephant Hawk-Moth glow orbs */}
@@ -14,44 +48,22 @@ export default function LearnPage() {
         <div className="absolute -bottom-32 -right-24 h-[30rem] w-[30rem] rounded-full bg-[#F39AC7]/35 blur-[120px] dark:bg-[var(--moth-magenta)]/20 dark:blur-[130px]" />
       </div>
 
-      <Navbar maxWidth="max-w-6xl" />
+      <Navbar maxWidth="max-w-5xl" />
 
-      <div className="max-w-6xl w-full mx-auto px-6 pt-6">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-ink transition-colors"
-        >
-          ← Back to Home
-        </Link>
-      </div>
+      <main className="flex-1 max-w-5xl w-full mx-auto px-6 py-8 sm:py-12">
+        <div className="mb-8">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-ink transition-colors"
+          >
+            ← Back to Home
+          </Link>
+        </div>
 
-      <main className="min-h-[calc(100vh-8rem)] flex flex-col items-center justify-center text-center px-6">
-        <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#5D7038] dark:text-[var(--moth-sage)]">
-          02 · CAMPAIGN
-        </span>
-
-        <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight text-ink mt-4">
-          Coming Soon
-        </h1>
-
-        <p className="text-muted max-w-md mt-4 text-sm sm:text-base leading-relaxed">
-          Structured daily learning paths and guided memorisation are on the way.
-        </p>
-
-        <div
-          aria-hidden="true"
-          className="h-px w-24 bg-gradient-to-r from-[var(--moth-olive)] to-[var(--moth-rose)] mt-8 opacity-70"
-        />
-
-        <Link
-          href="/duas"
-          className="mt-8 inline-flex items-center gap-2 rounded-full border border-line bg-[var(--surface)]/60 backdrop-blur-md px-6 py-2.5 text-sm font-medium text-ink hover:border-[var(--moth-rose)]/50 transition-colors"
-        >
-          Explore Library →
-        </Link>
+        <CampaignMap duas={duas} />
       </main>
 
-      <Footer maxWidth="max-w-6xl" />
+      <Footer maxWidth="max-w-5xl" />
     </div>
   );
 }

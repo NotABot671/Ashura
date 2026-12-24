@@ -26,6 +26,26 @@ export default function HomePage() {
           </h1>
           <ModeBanners />
         </section>
+
+        <section aria-labelledby="quran-heading" className="mt-12 sm:mt-16">
+          <h2
+            id="quran-heading"
+            className="text-xs font-semibold uppercase tracking-[0.2em] text-[#5D7038] dark:text-[var(--moth-sage)] mb-4"
+          >
+            QURAN
+          </h2>
+          <div className="rounded-2xl bg-black/[0.02] dark:bg-white/[0.02] border border-line dark:border-white/10 backdrop-blur-md p-3 sm:p-4 overflow-hidden">
+            <div className="relative flex flex-col items-center justify-center text-center px-6 py-20 sm:py-24 rounded-xl border text-ink backdrop-blur-md bg-gradient-to-br from-[#D9E7C3]/90 via-[#FAF5F7] to-[#F39AC7]/60 border-[#C97A9E]/40 dark:from-[var(--moth-olive)]/20 dark:via-[var(--surface)] dark:to-[var(--moth-magenta)]/25 dark:border-[var(--moth-rose)]/30">
+              <h3 className="text-xl md:text-2xl font-bold tracking-[0.12em] whitespace-nowrap text-ink">
+                COMING SOON
+              </h3>
+              <span
+                aria-hidden="true"
+                className="h-px w-10 bg-gradient-to-r from-[var(--moth-olive)] to-[var(--moth-rose)] mt-3 opacity-70"
+              />
+            </div>
+          </div>
+        </section>
       </main>
 
       <Footer maxWidth="max-w-6xl" />

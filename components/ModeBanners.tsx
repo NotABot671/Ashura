@@ -7,7 +7,7 @@ type BannerItem = {
   id: string;
   index: string;
   title: string;
-  href: string;
+  href?: string;
   description: string;
   aura: "olive" | "blend" | "orchid";
 };
@@ -17,9 +17,8 @@ const BANNERS: BannerItem[] = [
     id: "premise",
     index: "01",
     title: "PREMISE",
-    href: "/about",
     description:
-      "What Ashura is, why authentic sourcing matters, and how every dua is verified.",
+      "Ashura is a quiet, distraction-free space for daily duas and dhikr drawn strictly from verified Quran and Hadith collections. Every supplication comes with Arabic, transliteration, and meaning so you can focus on remembrance without clutter or guesswork.",
     aura: "olive",
   },
   {
@@ -82,6 +81,7 @@ const AURA_STYLES = {
 
 export function ModeBanners() {
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [premiseOpen, setPremiseOpen] = useState(false);
 
   return (
     <div
@@ -104,6 +104,58 @@ export function ModeBanners() {
               ? "md:opacity-0 md:scale-95 md:w-0 md:min-w-0 md:flex-[0] md:p-0 md:m-0 md:overflow-hidden md:pointer-events-none md:border-0 border-transparent"
               : `md:flex-1 md:opacity-100 md:scale-100 ${aura.baseSurface}`;
 
+          const cardClassName = `group relative flex flex-col items-center justify-center text-center min-h-[200px] md:min-h-0 px-6 py-10 md:py-14 rounded-xl border text-ink backdrop-blur-md transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent ${stateClass}`;
+
+          if (!banner.href) {
+            const showPremiseCopy = isActive || premiseOpen;
+            return (
+              <div
+                key={banner.id}
+                role="button"
+                tabIndex={0}
+                aria-expanded={showPremiseCopy}
+                onMouseEnter={() => setActiveId(banner.id)}
+                onFocus={() => setActiveId(banner.id)}
+                onBlur={() => setActiveId(null)}
+                onClick={() => setPremiseOpen((prev) => !prev)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setPremiseOpen((prev) => !prev);
+                  }
+                }}
+                className={`${cardClassName} cursor-pointer`}
+              >
+                <span
+                  className={`text-[11px] font-semibold tracking-[0.22em] mb-3 ${aura.indexColor}`}
+                >
+                  {banner.index}
+                </span>
+
+                <h3 className="text-xl md:text-2xl font-bold tracking-[0.12em] whitespace-nowrap text-ink transition-colors duration-300">
+                  {banner.title}
+                </h3>
+
+                <span
+                  aria-hidden="true"
+                  className={`my-3 h-px transition-all duration-300 ${
+                    showPremiseCopy ? aura.lineActive : aura.lineBase
+                  }`}
+                />
+
+                <p
+                  className={`max-w-xl text-sm sm:text-base leading-relaxed text-muted transition-all duration-300 ease-out motion-reduce:transition-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:max-h-48 group-hover:mt-1 ${
+                    showPremiseCopy
+                      ? "opacity-100 translate-y-0 max-h-48 mt-1"
+                      : "opacity-0 translate-y-2 max-h-0 overflow-hidden mt-0"
+                  }`}
+                >
+                  {banner.description}
+                </p>
+              </div>
+            );
+          }
+
           return (
             <Link
               key={banner.id}
@@ -111,7 +163,7 @@ export function ModeBanners() {
               onMouseEnter={() => setActiveId(banner.id)}
               onFocus={() => setActiveId(banner.id)}
               onBlur={() => setActiveId(null)}
-              className={`group relative flex flex-col items-center justify-center text-center min-h-[200px] md:min-h-0 px-6 py-10 md:py-14 rounded-xl border text-ink backdrop-blur-md transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent ${stateClass}`}
+              className={cardClassName}
             >
               <span
                 className={`text-[11px] font-semibold tracking-[0.22em] mb-3 ${aura.indexColor}`}
